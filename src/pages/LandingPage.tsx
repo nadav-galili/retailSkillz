@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
 import mixpanel from "mixpanel-browser";
 import {
   ArrowUpRight,
@@ -79,6 +80,7 @@ const showcaseImages = [
 
 export function LandingPage() {
   const location = useLocation();
+  const reduceMotion = useReducedMotion();
   const [formState, setFormState] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [formData, setFormData] = useState({
     name: "",
@@ -144,12 +146,34 @@ export function LandingPage() {
     setTimeout(() => setFormState("idle"), 5000);
   };
 
+  const sectionReveal = reduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 24 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.2 },
+        transition: { duration: 0.55, ease: "easeOut" as const },
+      };
+
+  const cardReveal = reduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 16, scale: 0.98 },
+        whileInView: { opacity: 1, y: 0, scale: 1 },
+        viewport: { once: true, amount: 0.2 },
+        transition: { duration: 0.45, ease: "easeOut" as const },
+      };
+
   return (
     <div className="landing-shell min-h-screen overflow-x-hidden bg-[var(--landing-bg)] text-[var(--landing-ink)]">
       <div className="landing-grain" aria-hidden="true" />
       <div className="landing-aurora" aria-hidden="true" />
 
-      <header className="fixed inset-x-0 top-0 z-50">
+      <motion.header
+        className="fixed inset-x-0 top-0 z-50"
+        initial={reduceMotion ? undefined : { y: -20, opacity: 0 }}
+        animate={reduceMotion ? undefined : { y: 0, opacity: 1 }}
+        transition={reduceMotion ? undefined : { duration: 0.45, ease: "easeOut" }}>
         <div className="mx-auto mt-4 w-[min(1160px,94%)] rounded-full border border-black/10 bg-white/75 px-6 py-4 backdrop-blur-xl">
           <div className="flex items-center justify-between gap-4">
             <a
@@ -190,44 +214,72 @@ export function LandingPage() {
             </a>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       <main className="relative z-10 pt-28">
         <section id="hero" className="mx-auto grid w-[min(1120px,92%)] gap-10 pb-20 pt-8 md:grid-cols-[1.1fr_0.9fr] md:items-end">
-          <div className="space-y-7 text-right">
-            <p className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/80 px-4 py-2 text-xs font-semibold text-black/70">
+          <motion.div className="space-y-7 text-right" {...sectionReveal}>
+            <motion.p
+              className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/80 px-4 py-2 text-xs font-semibold text-black/70"
+              initial={reduceMotion ? undefined : { opacity: 0, x: 10 }}
+              animate={reduceMotion ? undefined : { opacity: 1, x: 0 }}
+              transition={reduceMotion ? undefined : { delay: 0.2, duration: 0.5 }}>
               <Sparkles className="h-4 w-4 text-[var(--landing-accent)]" />
               פלטפורמת הכשרה קמעונאית שמרגישה כמו מוצר פרימיום
-            </p>
-            <h1 className="font-heading text-4xl leading-[1.05] text-[var(--landing-ink)] sm:text-5xl lg:text-7xl">
+            </motion.p>
+            <motion.h1
+              className="font-heading text-4xl leading-[1.05] text-[var(--landing-ink)] sm:text-5xl lg:text-7xl"
+              initial={reduceMotion ? undefined : { opacity: 0, y: 20 }}
+              animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              transition={reduceMotion ? undefined : { delay: 0.25, duration: 0.6 }}>
               הכשרות עובדים
               <br />
               <span className="text-[var(--landing-accent)]">בלי רעש. עם תוצאות.</span>
-            </h1>
-            <p className="max-w-xl text-base leading-relaxed text-black/65 sm:text-lg">
+            </motion.h1>
+            <motion.p
+              className="max-w-xl text-base leading-relaxed text-black/65 sm:text-lg"
+              initial={reduceMotion ? undefined : { opacity: 0, y: 16 }}
+              animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              transition={reduceMotion ? undefined : { delay: 0.35, duration: 0.55 }}>
               RetailSkillz מרכזת תכנים, מבחנים, ניתוחי ביצועים וניהול הרשאות במערכת אחת חדה,
               נקייה ואפקטיבית. פחות אדמין, יותר אימפקט תפעולי בשטח.
-            </p>
+            </motion.p>
 
             <div className="grid max-w-2xl grid-cols-3 gap-3 text-center">
-              <div className="rounded-2xl border border-black/10 bg-white p-4">
+              <motion.div
+                className="rounded-2xl border border-black/10 bg-white p-4"
+                whileHover={reduceMotion ? undefined : { y: -3 }}
+                transition={{ duration: 0.2 }}>
                 <p className="font-heading text-2xl">80%</p>
                 <p className="text-xs text-black/60">הפחתת עלות הכשרות</p>
-              </div>
-              <div className="rounded-2xl border border-black/10 bg-white p-4">
+              </motion.div>
+              <motion.div
+                className="rounded-2xl border border-black/10 bg-white p-4"
+                whileHover={reduceMotion ? undefined : { y: -3 }}
+                transition={{ duration: 0.2 }}>
                 <p className="font-heading text-2xl">12h</p>
                 <p className="text-xs text-black/60">זמן תגובה לתמיכה</p>
-              </div>
-              <div className="rounded-2xl border border-black/10 bg-white p-4">
+              </motion.div>
+              <motion.div
+                className="rounded-2xl border border-black/10 bg-white p-4"
+                whileHover={reduceMotion ? undefined : { y: -3 }}
+                transition={{ duration: 0.2 }}>
                 <p className="font-heading text-2xl">0</p>
                 <p className="text-xs text-black/60">תלות בהתקנות מקומיות</p>
-              </div>
+              </motion.div>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="relative">
+          <motion.div
+            className="relative"
+            initial={reduceMotion ? undefined : { opacity: 0, x: -24, rotate: -2 }}
+            animate={reduceMotion ? undefined : { opacity: 1, x: 0, rotate: 0 }}
+            transition={reduceMotion ? undefined : { duration: 0.7, delay: 0.25, ease: "easeOut" }}>
             <div className="absolute -left-10 top-8 h-36 w-36 rounded-full bg-[var(--landing-accent-soft)] blur-3xl" aria-hidden="true" />
-            <div className="landing-panel rotate-soft rounded-3xl border border-black/10 bg-white p-4 shadow-2xl shadow-black/10">
+            <motion.div
+              className="landing-panel rotate-soft rounded-3xl border border-black/10 bg-white p-4 shadow-2xl shadow-black/10"
+              whileHover={reduceMotion ? undefined : { y: -4, rotate: -0.8 }}
+              transition={{ duration: 0.25 }}>
               <img
                 src={dashboardImage}
                 alt="RetailSkillz Dashboard"
@@ -237,29 +289,29 @@ export function LandingPage() {
                 <p className="text-sm font-semibold">Live Learning Command Center</p>
                 <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-700">Realtime</span>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </section>
 
-        <section id="problem-solution" className="mx-auto w-[min(1120px,92%)] pb-16">
+        <motion.section id="problem-solution" className="mx-auto w-[min(1120px,92%)] pb-16" {...sectionReveal}>
           <div className="grid gap-5 md:grid-cols-3">
-            <article className="landing-block md:col-span-2">
+            <motion.article className="landing-block md:col-span-2" {...cardReveal}>
               <p className="landing-kicker">למה ארגונים עוברים אלינו</p>
               <h2 className="font-heading text-3xl sm:text-4xl">הדרכה ארגונית שזזה בקצב של העסק</h2>
               <p className="mt-4 max-w-2xl text-black/70">
                 במקום מערכות כבדות ומפוזרות, מקבלים ממשק אחד ברור לכל מחלקה: הנהלה, HR ומנהלי סניפים.
                 תהליך ההטמעה מהיר, החוויה לעובד פשוטה, והנתונים תמיד בשליטה.
               </p>
-            </article>
-            <article className="landing-block text-white" style={{ backgroundColor: "var(--landing-accent)" }}>
+            </motion.article>
+            <motion.article className="landing-block text-white" style={{ backgroundColor: "var(--landing-accent)" }} {...cardReveal}>
               <p className="landing-kicker !border-white/35 !text-white/80">הטמעה מהירה באמת</p>
               <p className="font-heading text-5xl">תוך ימים</p>
               <p className="mt-3 text-white/85">ללא אינטגרציה מורכבת וללא עומס על צוות ה-IT.</p>
-            </article>
+            </motion.article>
           </div>
-        </section>
+        </motion.section>
 
-        <section id="features" className="mx-auto w-[min(1120px,92%)] pb-20">
+        <motion.section id="features" className="mx-auto w-[min(1120px,92%)] pb-20" {...sectionReveal}>
           <div className="mb-8 text-right">
             <p className="landing-kicker">יכולות מערכת</p>
             <h2 className="font-heading text-3xl sm:text-4xl">בנדל מלא להכשרה קמעונאית מודרנית</h2>
@@ -268,21 +320,21 @@ export function LandingPage() {
             {featureCards.map((feature) => {
               const Icon = feature.icon;
               return (
-                <article key={feature.title} className="feature-tile text-right">
+                <motion.article key={feature.title} className="feature-tile text-right" {...cardReveal}>
                   <div className="mb-6 inline-flex rounded-xl bg-black p-2.5 text-white">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-heading text-xl">{feature.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-black/70">{feature.text}</p>
-                </article>
+                </motion.article>
               );
             })}
           </div>
-        </section>
+        </motion.section>
 
-        <section id="ai-insights" className="mx-auto w-[min(1120px,92%)] pb-20">
+        <motion.section id="ai-insights" className="mx-auto w-[min(1120px,92%)] pb-20" {...sectionReveal}>
           <div className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
-            <article className="landing-block text-right">
+            <motion.article className="landing-block text-right" {...cardReveal}>
               <p className="landing-kicker">AI Video Analysis</p>
               <h2 className="font-heading text-3xl sm:text-4xl">ניתוח חכם לתכני הווידאו וההדרכות</h2>
               <p className="mt-4 text-sm leading-relaxed text-black/70 sm:text-base">
@@ -304,9 +356,9 @@ export function LandingPage() {
                   <p className="text-xs text-black/60">צעדים לשיפור מיידי</p>
                 </div>
               </div>
-            </article>
+            </motion.article>
 
-            <article className="showcase-card text-right">
+            <motion.article className="showcase-card text-right" {...cardReveal}>
               <div className="rounded-2xl border border-black/10 bg-white p-5">
                 <div className="mb-4 flex items-center justify-between border-b border-black/10 pb-3">
                   <p className="font-heading text-lg">ניתוח AI לנתוני HR</p>
@@ -336,11 +388,11 @@ export function LandingPage() {
                   />
                 </div>
               </div>
-            </article>
+            </motion.article>
           </div>
-        </section>
+        </motion.section>
 
-        <section id="dashboards" className="mx-auto w-[min(1120px,92%)] pb-20">
+        <motion.section id="dashboards" className="mx-auto w-[min(1120px,92%)] pb-20" {...sectionReveal}>
           <div className="mb-8 flex items-end justify-between gap-6">
             <div className="text-right">
               <p className="landing-kicker">Dashboard Gallery</p>
@@ -349,16 +401,21 @@ export function LandingPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {showcaseImages.map((item) => (
-              <article key={item.title} className="showcase-card">
+              <motion.article
+                key={item.title}
+                className="showcase-card"
+                {...cardReveal}
+                whileHover={reduceMotion ? undefined : { y: -4 }}
+                transition={{ duration: 0.22 }}>
                 <img src={item.src} alt={item.title} className="h-64 w-full rounded-2xl object-cover object-top" />
                 <div className="mt-4 text-right">
                   <p className="font-heading text-xl">{item.title}</p>
                   <p className="text-sm text-black/65">{item.caption}</p>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
-        </section>
+        </motion.section>
 
         <section id="contact" className="mx-auto w-[min(1120px,92%)] pb-24">
           <div className="contact-shell grid gap-8 p-6 sm:p-10 lg:grid-cols-[0.8fr_1.2fr]">
