@@ -13,14 +13,15 @@ import {
   Users,
 } from "lucide-react";
 import retailSkillzLogo from "@/assets/images/retailSkillz.png";
-import dashboardImage from "@/assets/images/dashboard_exp.png";
-import hrDashboardImage from "@/assets/images/hr_dashboard.png";
-import statsByDepImage from "@/assets/images/stats_by_dep.png";
-import usersTableImage from "@/assets/images/users_table_exm.png";
+import dashboardImage from "@/assets/new_images/screen_shot1.png";
+import dashboardInsightsImage from "@/assets/new_images/screen_shot2.png";
+import dashboardUsersImage from "@/assets/new_images/screen_shot3.png";
+import aiInsightsImage from "@/assets/new_images/ai.png";
 
 const navItems = [
   { label: "למה אנחנו", href: "#problem-solution" },
   { label: "יכולות", href: "#features" },
+  { label: "ניתוחי AI", href: "#ai-insights" },
   { label: "דשבורדים", href: "#dashboards" },
   { label: "יצירת קשר", href: "#contact" },
 ];
@@ -60,24 +61,19 @@ const featureCards = [
 
 const showcaseImages = [
   {
-    title: "תמונת מצב ניהולית",
-    caption: "כל KPI קריטי בדף אחד",
+    title: "ביצועי הדרכות מיידיים",
+    caption: "סטטוס השלמות ולוח אסטרטגי לצוותים",
     src: dashboardImage,
   },
   {
-    title: "לוח HR והכשרות",
-    caption: "בקרה לפי צוותים ותפקידים",
-    src: hrDashboardImage,
+    title: "אנליטיקה לפי מחלקות",
+    caption: "גרפים וניתוחים תפעוליים להשוואת ביצועים",
+    src: dashboardInsightsImage,
   },
   {
-    title: "ניתוח לפי מחלקות",
-    caption: "השוואת ביצועים בין יחידות",
-    src: statsByDepImage,
-  },
-  {
-    title: "שליטה במשתמשים",
-    caption: "ניהול הרשאות והתקדמות",
-    src: usersTableImage,
+    title: "ניהול משתמשים מתקדם",
+    caption: "טבלת משתמשים, פילוחים ומעקב התקדמות",
+    src: dashboardUsersImage,
   },
 ];
 
@@ -154,7 +150,7 @@ export function LandingPage() {
       <div className="landing-aurora" aria-hidden="true" />
 
       <header className="fixed inset-x-0 top-0 z-50">
-        <div className="mx-auto mt-4 w-[min(1120px,92%)] rounded-full border border-black/10 bg-white/75 px-5 py-3 backdrop-blur-xl">
+        <div className="mx-auto mt-4 w-[min(1160px,94%)] rounded-full border border-black/10 bg-white/75 px-6 py-4 backdrop-blur-xl">
           <div className="flex items-center justify-between gap-4">
             <a
               href="#hero"
@@ -163,8 +159,8 @@ export function LandingPage() {
                 scrollToSection("#hero");
               }}
               className="inline-flex items-center gap-3">
-              <img src={retailSkillzLogo} alt="RetailSkillz" className="h-9 w-9 rounded-md object-cover" />
-              <span className="font-heading text-sm uppercase tracking-[0.18em]">RetailSkillz</span>
+              <img src={retailSkillzLogo} alt="RetailSkillz" className="h-11 w-11 rounded-md object-cover sm:h-12 sm:w-12" />
+              <span className="font-heading text-base uppercase tracking-[0.2em] sm:text-lg">RetailSkillz</span>
             </a>
 
             <nav className="hidden items-center gap-5 md:flex">
@@ -176,7 +172,7 @@ export function LandingPage() {
                     event.preventDefault();
                     scrollToSection(item.href);
                   }}
-                  className="text-sm font-medium text-black/70 transition hover:text-black">
+                  className="text-base font-medium text-black/70 transition hover:text-black">
                   {item.label}
                 </a>
               ))}
@@ -188,7 +184,7 @@ export function LandingPage() {
                 event.preventDefault();
                 scrollToSection("#contact");
               }}
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--landing-accent)] px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-black/10 transition hover:translate-y-[-1px]">
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--landing-accent)] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-black/10 transition hover:translate-y-[-1px]">
               קבלו הצעה
               <ArrowUpRight className="h-4 w-4" />
             </a>
@@ -255,10 +251,10 @@ export function LandingPage() {
                 תהליך ההטמעה מהיר, החוויה לעובד פשוטה, והנתונים תמיד בשליטה.
               </p>
             </article>
-            <article className="landing-block bg-[var(--landing-accent)] text-white">
-              <p className="landing-kicker !border-white/35 !text-white/80">זמן עלייה לאוויר</p>
-              <p className="font-heading text-5xl">ימים</p>
-              <p className="mt-3 text-white/85">לא חודשים. בלי פרויקט IT כבד.</p>
+            <article className="landing-block text-white" style={{ backgroundColor: "var(--landing-accent)" }}>
+              <p className="landing-kicker !border-white/35 !text-white/80">הטמעה מהירה באמת</p>
+              <p className="font-heading text-5xl">תוך ימים</p>
+              <p className="mt-3 text-white/85">ללא אינטגרציה מורכבת וללא עומס על צוות ה-IT.</p>
             </article>
           </div>
         </section>
@@ -284,11 +280,71 @@ export function LandingPage() {
           </div>
         </section>
 
+        <section id="ai-insights" className="mx-auto w-[min(1120px,92%)] pb-20">
+          <div className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
+            <article className="landing-block text-right">
+              <p className="landing-kicker">AI Video Analysis</p>
+              <h2 className="font-heading text-3xl sm:text-4xl">ניתוח חכם לתכני הווידאו וההדרכות</h2>
+              <p className="mt-4 text-sm leading-relaxed text-black/70 sm:text-base">
+                מנוע ה-AI החדש מנתח את נתוני הצפייה, ההשלמות ותוצאות המבחנים סביב כל מדריך וידאו,
+                ומפיק תובנות אופרטיביות ל-HR ומנהלי הדרכה: מי נתקע, איפה יש פערי ידע ואילו תכנים
+                דורשים התאמה.
+              </p>
+              <div className="mt-6 grid gap-3 sm:grid-cols-3">
+                <div className="rounded-xl border border-black/10 bg-white p-3 text-center">
+                  <p className="font-heading text-xl">זיהוי</p>
+                  <p className="text-xs text-black/60">נקודות נטישה בווידאו</p>
+                </div>
+                <div className="rounded-xl border border-black/10 bg-white p-3 text-center">
+                  <p className="font-heading text-xl">מיפוי</p>
+                  <p className="text-xs text-black/60">פערים לפי מחלקה</p>
+                </div>
+                <div className="rounded-xl border border-black/10 bg-white p-3 text-center">
+                  <p className="font-heading text-xl">המלצות</p>
+                  <p className="text-xs text-black/60">צעדים לשיפור מיידי</p>
+                </div>
+              </div>
+            </article>
+
+            <article className="showcase-card text-right">
+              <div className="rounded-2xl border border-black/10 bg-white p-5">
+                <div className="mb-4 flex items-center justify-between border-b border-black/10 pb-3">
+                  <p className="font-heading text-lg">ניתוח AI לנתוני HR</p>
+                  <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
+                    תובנות חכמות
+                  </span>
+                </div>
+                <div className="space-y-4 text-sm leading-relaxed text-black/70">
+                  <p>
+                    שיעור ההשלמה הנוכחי עומד על <strong className="text-black">38.7%</strong>. המערכת
+                    מזהה 3 נקודות עצירה מרכזיות במדריכי הווידאו אצל עובדים חדשים.
+                  </p>
+                  <p>
+                    זוהו פערי הבנה חוזרים במחלקת חלב ובמחלקת בשר, בעיקר סביב נהלי בטיחות ונהלי פתיחה.
+                  </p>
+                  <div className="rounded-xl border border-[var(--landing-accent)]/35 bg-[var(--landing-accent)]/8 p-3">
+                    <p className="font-semibold text-black">המלצה אוטומטית:</p>
+                    <p>
+                      לקצר 2 סרטונים ארוכים, להוסיף מיני-מבחן אחרי דקה 3, ולהקצות מסלול תגבור קצר
+                      לעובדים שלא השלימו השבוע.
+                    </p>
+                  </div>
+                  <img
+                    src={aiInsightsImage}
+                    alt="AI analysis for video tutorials"
+                    className="mt-3 h-auto w-full rounded-xl border border-black/10 object-cover"
+                  />
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
         <section id="dashboards" className="mx-auto w-[min(1120px,92%)] pb-20">
           <div className="mb-8 flex items-end justify-between gap-6">
             <div className="text-right">
               <p className="landing-kicker">Dashboard Gallery</p>
-              <h2 className="font-heading text-3xl sm:text-4xl">לא רק יפה. גם מדויק תפעולית.</h2>
+              <h2 className="font-heading text-3xl sm:text-4xl">מהנתונים להחלטות, בזמן אמת.</h2>
             </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
