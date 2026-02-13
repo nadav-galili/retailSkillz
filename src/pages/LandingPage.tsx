@@ -1,16 +1,96 @@
-import { HeroSection } from "../components/blocks/hero-section-dark";
-import { ProblemSolutionSection } from "../components/blocks/problem-solution-section";
-import { DashboardsShowcase } from "../components/blocks/dashboards-showcase";
-import { FeaturesSection } from "../components/blocks/features-section";
-// import { CTASection } from "../components/blocks/cta-section";
-import { ContactForm } from "../components/blocks/contact-form";
-import { Navbar } from "../components/ui/Navbar";
-import { Footer } from "../components/blocks/footer";
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
+import { Link, useLocation } from "react-router-dom";
+import mixpanel from "mixpanel-browser";
+import {
+  ArrowUpRight,
+  BarChart3,
+  BrainCircuit,
+  Cloud,
+  Headphones,
+  ShieldCheck,
+  Sparkles,
+  Users,
+} from "lucide-react";
+import retailSkillzLogo from "@/assets/images/retailSkillz.png";
+import dashboardImage from "@/assets/images/dashboard_exp.png";
+import hrDashboardImage from "@/assets/images/hr_dashboard.png";
+import statsByDepImage from "@/assets/images/stats_by_dep.png";
+import usersTableImage from "@/assets/images/users_table_exm.png";
+
+const navItems = [
+  { label: "למה אנחנו", href: "#problem-solution" },
+  { label: "יכולות", href: "#features" },
+  { label: "דשבורדים", href: "#dashboards" },
+  { label: "יצירת קשר", href: "#contact" },
+];
+
+const featureCards = [
+  {
+    title: "למידה ארגונית בענן",
+    text: "גישה מכל מכשיר, ללא התקנות, עם שליטה מלאה בתכנים והקצאת הרשאות.",
+    icon: Cloud,
+  },
+  {
+    title: "בינה מלאכותית לניתוח פערי ידע",
+    text: "זיהוי מגמות, חיזוי נקודות כשל והמלצות הכשרה פר עובד או צוות.",
+    icon: BrainCircuit,
+  },
+  {
+    title: "דוחות חיים בזמן אמת",
+    text: "מעקב אחר שיעורי השלמה, ציונים והתנהגות למידה מול יעדי הנהלה.",
+    icon: BarChart3,
+  },
+  {
+    title: "אבטחת מידע וניהול מבוקר",
+    text: "סביבות גישה מאובטחות, הרשאות לפי תפקיד ושמירה על רציפות תפעולית.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "ניהול משתמשים מהיר",
+    text: "ייבוא, חלוקה לקבוצות, הקצאת מסלולים ותפעול פשוט לצוותי HR והדרכה.",
+    icon: Users,
+  },
+  {
+    title: "תמיכה אנושית זמינה",
+    text: "ליווי טלפוני ומקצועי כדי שתוכלו לעלות לאוויר מהר וללא חיכוך.",
+    icon: Headphones,
+  },
+];
+
+const showcaseImages = [
+  {
+    title: "תמונת מצב ניהולית",
+    caption: "כל KPI קריטי בדף אחד",
+    src: dashboardImage,
+  },
+  {
+    title: "לוח HR והכשרות",
+    caption: "בקרה לפי צוותים ותפקידים",
+    src: hrDashboardImage,
+  },
+  {
+    title: "ניתוח לפי מחלקות",
+    caption: "השוואת ביצועים בין יחידות",
+    src: statsByDepImage,
+  },
+  {
+    title: "שליטה במשתמשים",
+    caption: "ניהול הרשאות והתקדמות",
+    src: usersTableImage,
+  },
+];
 
 export function LandingPage() {
   const location = useLocation();
+  const [formState, setFormState] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    company: "",
+    message: "",
+  });
 
   useEffect(() => {
     if (location.hash) {
@@ -21,44 +101,304 @@ export function LandingPage() {
     }
   }, [location]);
 
+  const scrollToSection = (href: string) => {
+    const element = document.querySelector(href);
+    if (!element) {
+      return;
+    }
+
+    element.scrollIntoView({ behavior: "smooth" });
+    mixpanel.track("Navbar Link Click", {
+      section_id: href,
+      section_name: navItems.find((item) => item.href === href)?.label,
+    });
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setFormState("loading");
+
+    try {
+      const response = await fetch("https://formspree.io/f/xdkwbrob", {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        throw new Error("Submission failed");
+      }
+
+      setFormState("success");
+      setFormData({ name: "", email: "", phone: "", company: "", message: "" });
+      mixpanel.track("Contact Form Submitted", {
+        form_name: "Contact Us",
+        submission_status: "success",
+      });
+    } catch {
+      setFormState("error");
+      mixpanel.track("Contact Form Submission Failed", {
+        form_name: "Contact Us",
+      });
+    }
+
+    setTimeout(() => setFormState("idle"), 5000);
+  };
+
   return (
-    <div className="min-h-screen">
-      <Navbar />
+    <div className="landing-shell min-h-screen overflow-x-hidden bg-[var(--landing-bg)] text-[var(--landing-ink)]">
+      <div className="landing-grain" aria-hidden="true" />
+      <div className="landing-aurora" aria-hidden="true" />
 
-      {/* Spacer for fixed navbar */}
-      <div className="h-16"></div>
+      <header className="fixed inset-x-0 top-0 z-50">
+        <div className="mx-auto mt-4 w-[min(1120px,92%)] rounded-full border border-black/10 bg-white/75 px-5 py-3 backdrop-blur-xl">
+          <div className="flex items-center justify-between gap-4">
+            <a
+              href="#hero"
+              onClick={(event) => {
+                event.preventDefault();
+                scrollToSection("#hero");
+              }}
+              className="inline-flex items-center gap-3">
+              <img src={retailSkillzLogo} alt="RetailSkillz" className="h-9 w-9 rounded-md object-cover" />
+              <span className="font-heading text-sm uppercase tracking-[0.18em]">RetailSkillz</span>
+            </a>
 
-      {/* Hero Section */}
-      <section id="hero" className="pb-20 px-4 sm:px-6 lg:px-8 text-center">
-        <HeroSection />
-      </section>
+            <nav className="hidden items-center gap-5 md:flex">
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    scrollToSection(item.href);
+                  }}
+                  className="text-sm font-medium text-black/70 transition hover:text-black">
+                  {item.label}
+                </a>
+              ))}
+            </nav>
 
-      {/* Problem/Solution Section */}
-      <section id="problem-solution" className="py-16 sm:py-24 bg-white">
-        <ProblemSolutionSection />
-      </section>
+            <a
+              href="#contact"
+              onClick={(event) => {
+                event.preventDefault();
+                scrollToSection("#contact");
+              }}
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--landing-accent)] px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-black/10 transition hover:translate-y-[-1px]">
+              קבלו הצעה
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </header>
 
-      {/* Dashboards Showcase Section */}
-      <section id="dashboards" className="py-16 sm:py-24 bg-white">
-        <DashboardsShowcase />
-      </section>
+      <main className="relative z-10 pt-28">
+        <section id="hero" className="mx-auto grid w-[min(1120px,92%)] gap-10 pb-20 pt-8 md:grid-cols-[1.1fr_0.9fr] md:items-end">
+          <div className="space-y-7 text-right">
+            <p className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/80 px-4 py-2 text-xs font-semibold text-black/70">
+              <Sparkles className="h-4 w-4 text-[var(--landing-accent)]" />
+              פלטפורמת הכשרה קמעונאית שמרגישה כמו מוצר פרימיום
+            </p>
+            <h1 className="font-heading text-4xl leading-[1.05] text-[var(--landing-ink)] sm:text-5xl lg:text-7xl">
+              הכשרות עובדים
+              <br />
+              <span className="text-[var(--landing-accent)]">בלי רעש. עם תוצאות.</span>
+            </h1>
+            <p className="max-w-xl text-base leading-relaxed text-black/65 sm:text-lg">
+              RetailSkillz מרכזת תכנים, מבחנים, ניתוחי ביצועים וניהול הרשאות במערכת אחת חדה,
+              נקייה ואפקטיבית. פחות אדמין, יותר אימפקט תפעולי בשטח.
+            </p>
 
-      {/* Features Section */}
-      <section id="features" className="py-16 sm:py-24 bg-white">
-        <FeaturesSection />
-      </section>
+            <div className="grid max-w-2xl grid-cols-3 gap-3 text-center">
+              <div className="rounded-2xl border border-black/10 bg-white p-4">
+                <p className="font-heading text-2xl">80%</p>
+                <p className="text-xs text-black/60">הפחתת עלות הכשרות</p>
+              </div>
+              <div className="rounded-2xl border border-black/10 bg-white p-4">
+                <p className="font-heading text-2xl">12h</p>
+                <p className="text-xs text-black/60">זמן תגובה לתמיכה</p>
+              </div>
+              <div className="rounded-2xl border border-black/10 bg-white p-4">
+                <p className="font-heading text-2xl">0</p>
+                <p className="text-xs text-black/60">תלות בהתקנות מקומיות</p>
+              </div>
+            </div>
+          </div>
 
-      {/* CTA Section */}
-      {/* <section id="cta" className="py-0">
-        <CTASection />
-      </section> */}
+          <div className="relative">
+            <div className="absolute -left-10 top-8 h-36 w-36 rounded-full bg-[var(--landing-accent-soft)] blur-3xl" aria-hidden="true" />
+            <div className="landing-panel rotate-soft rounded-3xl border border-black/10 bg-white p-4 shadow-2xl shadow-black/10">
+              <img
+                src={dashboardImage}
+                alt="RetailSkillz Dashboard"
+                className="w-full rounded-2xl border border-black/10 object-cover"
+              />
+              <div className="mt-4 flex items-center justify-between">
+                <p className="text-sm font-semibold">Live Learning Command Center</p>
+                <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-700">Realtime</span>
+              </div>
+            </div>
+          </div>
+        </section>
 
-      {/* Contact Form Section */}
-      <section id="contact" className="py-16 sm:py-24 bg-white">
-        <ContactForm />
-      </section>
+        <section id="problem-solution" className="mx-auto w-[min(1120px,92%)] pb-16">
+          <div className="grid gap-5 md:grid-cols-3">
+            <article className="landing-block md:col-span-2">
+              <p className="landing-kicker">למה ארגונים עוברים אלינו</p>
+              <h2 className="font-heading text-3xl sm:text-4xl">הדרכה ארגונית שזזה בקצב של העסק</h2>
+              <p className="mt-4 max-w-2xl text-black/70">
+                במקום מערכות כבדות ומפוזרות, מקבלים ממשק אחד ברור לכל מחלקה: הנהלה, HR ומנהלי סניפים.
+                תהליך ההטמעה מהיר, החוויה לעובד פשוטה, והנתונים תמיד בשליטה.
+              </p>
+            </article>
+            <article className="landing-block bg-[var(--landing-accent)] text-white">
+              <p className="landing-kicker !border-white/35 !text-white/80">זמן עלייה לאוויר</p>
+              <p className="font-heading text-5xl">ימים</p>
+              <p className="mt-3 text-white/85">לא חודשים. בלי פרויקט IT כבד.</p>
+            </article>
+          </div>
+        </section>
 
-      <Footer />
+        <section id="features" className="mx-auto w-[min(1120px,92%)] pb-20">
+          <div className="mb-8 text-right">
+            <p className="landing-kicker">יכולות מערכת</p>
+            <h2 className="font-heading text-3xl sm:text-4xl">בנדל מלא להכשרה קמעונאית מודרנית</h2>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {featureCards.map((feature) => {
+              const Icon = feature.icon;
+              return (
+                <article key={feature.title} className="feature-tile text-right">
+                  <div className="mb-6 inline-flex rounded-xl bg-black p-2.5 text-white">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="font-heading text-xl">{feature.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-black/70">{feature.text}</p>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="dashboards" className="mx-auto w-[min(1120px,92%)] pb-20">
+          <div className="mb-8 flex items-end justify-between gap-6">
+            <div className="text-right">
+              <p className="landing-kicker">Dashboard Gallery</p>
+              <h2 className="font-heading text-3xl sm:text-4xl">לא רק יפה. גם מדויק תפעולית.</h2>
+            </div>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {showcaseImages.map((item) => (
+              <article key={item.title} className="showcase-card">
+                <img src={item.src} alt={item.title} className="h-64 w-full rounded-2xl object-cover object-top" />
+                <div className="mt-4 text-right">
+                  <p className="font-heading text-xl">{item.title}</p>
+                  <p className="text-sm text-black/65">{item.caption}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="mx-auto w-[min(1120px,92%)] pb-24">
+          <div className="contact-shell grid gap-8 p-6 sm:p-10 lg:grid-cols-[0.8fr_1.2fr]">
+            <div className="space-y-5 text-right">
+              <p className="landing-kicker">Contact</p>
+              <h2 className="font-heading text-3xl sm:text-4xl">בואו נבנה לכם סביבת הדרכה שמייצרת ביצועים</h2>
+              <p className="text-sm leading-relaxed text-black/70">
+                השאירו פרטים ונחזור עם הצעה מותאמת לגודל הארגון, מבנה הסניפים והיעדים העסקיים שלכם.
+              </p>
+              <div className="space-y-2 text-sm">
+                <p>
+                  אימייל: <a className="underline" href="mailto:nadavg@retailskillz.online">nadavg@retailskillz.online</a>
+                </p>
+                <p>
+                  טלפון: <a className="underline" href="tel:+972524417944">052-4417944</a>
+                </p>
+              </div>
+            </div>
+
+            <form onSubmit={handleSubmit} className="grid gap-3 text-right">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className="form-field">
+                  <span>שם מלא</span>
+                  <input
+                    required
+                    name="name"
+                    value={formData.name}
+                    onChange={(event) => setFormData((prev) => ({ ...prev, name: event.target.value }))}
+                    placeholder="ישראל ישראלי"
+                  />
+                </label>
+                <label className="form-field">
+                  <span>אימייל</span>
+                  <input
+                    required
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={(event) => setFormData((prev) => ({ ...prev, email: event.target.value }))}
+                    placeholder="name@company.com"
+                  />
+                </label>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className="form-field">
+                  <span>טלפון</span>
+                  <input
+                    name="phone"
+                    value={formData.phone}
+                    onChange={(event) => setFormData((prev) => ({ ...prev, phone: event.target.value }))}
+                    placeholder="05X-XXXXXXX"
+                  />
+                </label>
+                <label className="form-field">
+                  <span>שם חברה</span>
+                  <input
+                    name="company"
+                    value={formData.company}
+                    onChange={(event) => setFormData((prev) => ({ ...prev, company: event.target.value }))}
+                    placeholder="Retail Group"
+                  />
+                </label>
+              </div>
+
+              <label className="form-field">
+                <span>מה חשוב לכם לשפר?</span>
+                <textarea
+                  required
+                  name="message"
+                  rows={4}
+                  value={formData.message}
+                  onChange={(event) => setFormData((prev) => ({ ...prev, message: event.target.value }))}
+                  placeholder="ספרו לנו על אתגרי ההכשרה שלכם"
+                />
+              </label>
+
+              <button type="submit" disabled={formState === "loading"} className="contact-btn">
+                {formState === "loading" ? "שולחים..." : "שליחת פנייה"}
+              </button>
+
+              {formState === "success" && <p className="text-sm text-emerald-700">הפנייה התקבלה. נחזור אליכם בהקדם.</p>}
+              {formState === "error" && <p className="text-sm text-rose-700">אירעה שגיאה בשליחה. נסו שוב בעוד כמה רגעים.</p>}
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-black/10 pb-10 pt-6">
+        <div className="mx-auto flex w-[min(1120px,92%)] flex-col items-center justify-between gap-3 text-sm text-black/60 sm:flex-row">
+          <p>RetailSkillz © 2026</p>
+          <Link to="/accessibility" className="underline decoration-black/35 underline-offset-4 hover:text-black">
+            הצהרת נגישות
+          </Link>
+        </div>
+      </footer>
     </div>
   );
 }

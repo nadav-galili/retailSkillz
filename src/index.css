@@ -1,178 +1,180 @@
-@import url("https://assets.vercel.com/dosis/geist-sans.css");
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
+:root {
+  --landing-bg: #f7f4ee;
+  --landing-ink: #131313;
+  --landing-accent: #e95d2a;
+  --landing-accent-soft: #f3b399;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
 body {
-  font-family: "Geist", sans-serif;
+  margin: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--landing-ink);
+  background: var(--landing-bg);
 }
 
-/* Custom utilities for enhanced hero animations */
-.perspective-1000 {
-  perspective: 1000px;
+.font-heading {
+  font-family: "Syne", sans-serif;
 }
 
-.transform-gpu {
-  transform: translate3d(0, 0, 0);
-  -webkit-transform: translate3d(0, 0, 0);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+.landing-shell {
+  position: relative;
 }
 
-/* Enhanced hardware acceleration utilities */
-.backface-hidden {
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+.landing-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image: radial-gradient(circle at 1px 1px, rgb(0 0 0 / 0.09) 1px, transparent 0);
+  background-size: 4px 4px;
+  z-index: 0;
 }
 
-.will-change-auto {
-  will-change: auto;
+.landing-aurora {
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 18% 18%, rgb(233 93 42 / 0.18), transparent 40%),
+    radial-gradient(circle at 82% 30%, rgb(47 100 255 / 0.14), transparent 42%),
+    radial-gradient(circle at 60% 85%, rgb(16 185 129 / 0.12), transparent 40%);
 }
 
-.hardware-layer {
-  transform: translate3d(0, 0, 0);
+.landing-panel {
+  animation: settle 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-/* Professional animation keyframes for premium feel */
-@keyframes shimmer {
-  0% {
-    background-position: -200% center;
+.rotate-soft {
+  transform: rotate(-1.6deg);
+}
+
+.landing-block {
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: 1.25rem;
+  background: rgb(255 255 255 / 0.8);
+  backdrop-filter: blur(4px);
+  padding: 1.5rem;
+}
+
+.landing-kicker {
+  width: fit-content;
+  margin-bottom: 0.8rem;
+  border: 1px solid rgb(0 0 0 / 0.18);
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(0 0 0 / 0.68);
+}
+
+.feature-tile {
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: 1.2rem;
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.72));
+  padding: 1.3rem;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.feature-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.12);
+}
+
+.showcase-card {
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: 1.4rem;
+  background: rgb(255 255 255 / 0.84);
+  padding: 0.8rem;
+  backdrop-filter: blur(3px);
+}
+
+.contact-shell {
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: 1.5rem;
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.94), rgb(255 255 255 / 0.68));
+  box-shadow: 0 20px 45px rgb(0 0 0 / 0.08);
+}
+
+.form-field {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  border-radius: 0.8rem;
+  background: rgb(255 255 255 / 0.95);
+  color: rgb(0 0 0 / 0.84);
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: 2px solid rgb(233 93 42 / 0.32);
+  outline-offset: 0;
+}
+
+.contact-btn {
+  border: none;
+  border-radius: 999px;
+  background: var(--landing-accent);
+  color: white;
+  padding: 0.75rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.contact-btn:hover:enabled {
+  transform: translateY(-1px);
+  filter: brightness(0.96);
+}
+
+.contact-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(16px) rotate(-1.6deg);
   }
-  100% {
-    background-position: 200% center;
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-1.6deg);
   }
 }
 
-.animate-shimmer {
-  animation: shimmer 3s ease-in-out infinite;
-}
-
-/* Enhance the grid animation for better performance */
-@keyframes grid {
-  0% {
-    transform: translateY(-50%);
-  }
-  100% {
-    transform: translateY(0);
-  }
-}
-
-.animate-grid {
-  animation: grid 15s linear infinite;
-}
-
-/* Enhanced mobile optimizations to prevent flickering */
 @media (max-width: 768px) {
-  /* Ultra-optimized GPU acceleration on mobile */
-  .transform-gpu {
-    transform: translate3d(0, 0, 0);
-    -webkit-transform: translate3d(0, 0, 0);
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-    -webkit-perspective: 1000px;
-    perspective: 1000px;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    /* Prevent text flickering on mobile */
-    -webkit-text-stroke: 0.01px transparent;
+  .rotate-soft {
+    transform: none;
   }
 
-  /* Backface visibility utility for preventing flicker */
-  .backface-hidden {
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
+  .landing-grain {
+    opacity: 0.1;
   }
-
-  /* Optimized will-change management */
-  .will-change-auto {
-    will-change: auto;
-  }
-
-  .will-change-transform {
-    will-change: transform, opacity;
-  }
-
-  /* Force hardware layers for smoother animations */
-  .hardware-layer {
-    transform: translateZ(0);
-    -webkit-transform: translateZ(0);
-  }
-
-  /* Disable complex animations on mobile */
-  .animate-grid {
-    animation: none !important;
-  }
-
-  /* Optimize text rendering on mobile */
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  p,
-  span {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
-  }
-
-  /* Prevent layout shifts during animations */
-  [data-motion-component] {
-    contain: layout style paint;
-  }
-
-  /* Optimize images for mobile */
-  img {
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: optimize-contrast;
-  }
-
-  /* Force hardware acceleration for critical elements */
-  [style*="translate3d"],
-  [style*="translateZ"] {
-    -webkit-transform: translate3d(0, 0, 0);
-    transform: translate3d(0, 0, 0);
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
-  }
-}
-
-.subtitle-black {
-  @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tighter font-geist bg-clip-text text-transparent mx-auto bg-[linear-gradient(180deg,#000_0%,rgba(0,0,0,0.75)_100%)] dark:bg-[linear-gradient(180deg,#FFF_0%,rgba(255,255,255,0.00)_202.08%)];
-}
-
-@theme {
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #93c5fd;
-  --color-primary-400: #60a5fa;
-  --color-primary-500: #2563eb;
-  --color-primary-600: #1d4ed8;
-  --color-primary-700: #1e40af;
-  --color-primary-800: #1e3a8a;
-  --color-primary-900: #1e293b;
-
-  --color-secondary-50: #fef2f2;
-  --color-secondary-100: #fee2e2;
-  --color-secondary-200: #fecaca;
-  --color-secondary-300: #fca5a5;
-  --color-secondary-400: #f87171;
-  --color-secondary-500: #ef4444;
-  --color-secondary-600: #dc2626;
-  --color-secondary-700: #b91c1c;
-  --color-secondary-800: #991b1b;
-  --color-secondary-900: #7f1d1d;
-
-  --color-accent-50: #f0f9ff;
-  --color-accent-100: #e0f2fe;
-  --color-accent-200: #bae6fd;
-  --color-accent-300: #7dd3fc;
-  --color-accent-400: #38bdf8;
-  --color-accent-500: #0ea5e9;
-  --color-accent-600: #0284c7;
-  --color-accent-700: #0369a1;
-  --color-accent-800: #075985;
-  --color-accent-900: #0c4a6e;
-
-  --font-geist: "Geist", sans-serif;
 }
